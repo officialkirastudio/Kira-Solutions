@@ -132,9 +132,9 @@ export function JourneyVisuals({ scrollContainer }: JourneyVisualsProps) {
   return (
     <div ref={containerRef} className="relative w-full h-full max-w-xl flex items-center justify-center">
       
-      {/* SCENE 1: DISCOVERY (Premium Desk Visuals) */}
-      <div ref={discoveryRef} className="absolute inset-0 flex flex-col items-center justify-center p-8 transition-transform duration-300">
-        <div className="relative w-[420px] h-[280px] bg-background/50 rounded-2xl border border-foreground/5 shadow-[0_15px_40px_rgba(0,0,0,0.02)] p-6 flex flex-col justify-between overflow-hidden">
+      {/* SCENE 1: DISCOVERY */}
+      <div ref={discoveryRef} className="absolute inset-0 flex flex-col items-center justify-center p-4 md:p-8 transition-transform duration-300">
+        <div className="relative w-full max-w-[420px] h-[260px] bg-background/50 rounded-2xl border border-foreground/5 shadow-[0_15px_40px_rgba(0,0,0,0.02)] p-5 flex flex-col justify-between overflow-hidden">
           
           {/* Desk Surface Details */}
           <div className="absolute top-4 right-4 flex gap-2">
@@ -197,9 +197,9 @@ export function JourneyVisuals({ scrollContainer }: JourneyVisualsProps) {
         </div>
       </div>
 
-      {/* SCENE 2: PRODUCT DESIGN (Unfolding wireframes & layouts) */}
-      <div ref={designRef} className="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-300">
-        <div className="relative w-[440px] h-[320px] flex items-center justify-center">
+      {/* SCENE 2: PRODUCT DESIGN */}
+      <div ref={designRef} className="absolute inset-0 flex items-center justify-center p-4 md:p-8 transition-transform duration-300">
+        <div className="relative w-full max-w-[440px] h-[300px] flex items-center justify-center">
           
           {/* Design Grid */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800b_1px,transparent_1px),linear-gradient(to_bottom,#8080800b_1px,transparent_1px)] bg-[size:16px_16px] rounded-3xl border border-foreground/5" />
@@ -245,9 +245,9 @@ export function JourneyVisuals({ scrollContainer }: JourneyVisualsProps) {
         </div>
       </div>
 
-      {/* SCENE 3: ENGINEERING (VS Code Editor, Git, DB schema, browsers) */}
-      <div ref={engineeringRef} className="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-300">
-        <div className="relative w-[450px] h-[340px] flex items-center justify-center">
+      {/* SCENE 3: ENGINEERING */}
+      <div ref={engineeringRef} className="absolute inset-0 flex items-center justify-center p-4 md:p-8 transition-transform duration-300">
+        <div className="relative w-full max-w-[450px] h-[320px] flex items-center justify-center">
           
           {/* Main IDE Window */}
           <div className="relative w-[340px] h-[240px] bg-zinc-950 rounded-xl shadow-2xl p-4 flex flex-col gap-2.5 z-10 border border-white/5">
@@ -305,9 +305,9 @@ export function JourneyVisuals({ scrollContainer }: JourneyVisualsProps) {
         </div>
       </div>
 
-      {/* SCENE 4: TESTING (Pipeline validating, performance score) */}
-      <div ref={testingRef} className="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-300">
-        <div className="relative w-[440px] h-[320px] flex items-center justify-center">
+      {/* SCENE 4: TESTING */}
+      <div ref={testingRef} className="absolute inset-0 flex items-center justify-center p-4 md:p-8 transition-transform duration-300">
+        <div className="relative w-full max-w-[440px] h-[300px] flex items-center justify-center">
           
           {/* Main Validation Check list */}
           <div className="w-[280px] glass rounded-2xl shadow-xl p-5 border border-foreground/5 flex flex-col gap-4 z-10">
@@ -348,9 +348,9 @@ export function JourneyVisuals({ scrollContainer }: JourneyVisualsProps) {
         </div>
       </div>
 
-      {/* SCENE 5: DEPLOYMENT (Global network expands) */}
-      <div ref={deploymentRef} className="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-300">
-        <div className="relative w-[440px] h-[320px] flex items-center justify-center">
+      {/* SCENE 5: DEPLOYMENT */}
+      <div ref={deploymentRef} className="absolute inset-0 flex items-center justify-center p-4 md:p-8 transition-transform duration-300">
+        <div className="relative w-full max-w-[440px] h-[300px] flex items-center justify-center">
           
           {/* Globe/Network Layout */}
           <svg className="absolute w-[360px] h-[260px] text-primary/10" fill="none" viewBox="0 0 400 300">
@@ -383,9 +383,9 @@ export function JourneyVisuals({ scrollContainer }: JourneyVisualsProps) {
         </div>
       </div>
 
-      {/* SCENE 6: GROWTH (Active dashboard & Analytics) */}
-      <div ref={growthRef} className="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-300">
-        <div className="relative w-[440px] h-[320px] flex items-center justify-center">
+      {/* SCENE 6: GROWTH */}
+      <div ref={growthRef} className="absolute inset-0 flex items-center justify-center p-4 md:p-8 transition-transform duration-300">
+        <div className="relative w-full max-w-[440px] h-[300px] flex items-center justify-center">
           
           {/* Main Dashboard Card */}
           <div className="relative w-[340px] h-[260px] glass rounded-3xl p-5 border border-foreground/5 shadow-2xl flex flex-col justify-between">
