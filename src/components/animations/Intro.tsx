@@ -49,10 +49,10 @@ export function Intro() {
 
     const timer = setTimeout(() => {
       // Setup initial states
-      const gridLines = gridLinesRef.current?.querySelectorAll("path, line, circle");
-      const logoPaths = logoPathsRef.current?.querySelectorAll("path");
-      const connectionLines = connectionLinesRef.current?.querySelectorAll("path, line");
-      const objects = objectsRef.current?.children;
+      const gridLines = gridLinesRef.current ? Array.from(gridLinesRef.current.querySelectorAll("path, line, circle")) : [];
+      const logoPaths = logoPathsRef.current ? Array.from(logoPathsRef.current.querySelectorAll("path")) : [];
+      const connectionLines = connectionLinesRef.current ? Array.from(connectionLinesRef.current.querySelectorAll("path, line")) : [];
+      const objects = objectsRef.current ? Array.from(objectsRef.current.children) : [];
       
       setDash(gridLines);
       setDash(logoPaths);
@@ -110,7 +110,7 @@ export function Intro() {
       // MOBILE TIMELINE (Optimized, 2D, faster, compressed story)
       mm.add("(max-width: 767px)", () => {
         // Flat 2D for performance, tighter layout
-        gsap.set(objects, { opacity: 0, scale: 0.8, x: 0, y: 0, z: 0 });
+        if (objects.length) gsap.set(objects, { opacity: 0, scale: 0.8, x: 0, y: 0, z: 0 });
         
         const tl = gsap.timeline({
           onComplete: () => {
