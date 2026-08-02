@@ -16,16 +16,12 @@ export function Intro() {
   const browserWindowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const hasPlayed = sessionStorage.getItem("kira-intro-played");
+    // Skip intro only if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (hasPlayed || prefersReducedMotion) {
+    if (prefersReducedMotion) {
       setShouldPlay(false);
       setIsComplete(true);
-      return;
     }
-
-    sessionStorage.setItem("kira-intro-played", "true");
   }, []);
 
   useEffect(() => {
