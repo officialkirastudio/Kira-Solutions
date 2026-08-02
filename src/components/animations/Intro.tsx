@@ -38,9 +38,11 @@ export function Intro() {
         : [];
 
       // Set each path's dash so it starts invisible — letter draw-on effect
+      // Also set the parent group visible (it starts opacity:0 to prevent flash)
+      gsap.set(logoPathsRef.current, { opacity: 1 });
       logoPaths.forEach((el: any) => {
         const len = el.getTotalLength ? el.getTotalLength() : 200;
-        gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+        gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
       });
 
       const isMobile = window.innerWidth < 768;
@@ -198,7 +200,7 @@ export function Intro() {
       <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-secondary/5 opacity-50 pointer-events-none" />
 
       {/* ── KiRa Logo ─────────────────────────────────────────────── */}
-      <div className="absolute z-10 w-[180px] h-[60px] sm:w-[240px] sm:h-[80px] md:w-[320px] md:h-[108px] flex items-center justify-center">
+      <div className="absolute z-30 w-[180px] h-[60px] sm:w-[240px] sm:h-[80px] md:w-[320px] md:h-[108px] flex items-center justify-center">
         <svg viewBox="0 0 200 60" className="w-full h-full overflow-visible">
 
           {/* Stroke outlines — drawn on by GSAP, start invisible via dashoffset */}
@@ -210,7 +212,7 @@ export function Intro() {
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={{ opacity: 1 }}
+            style={{ opacity: 0 }}
           >
             {/* K */}
             <path d="M 20 10 L 20 50" />
@@ -273,13 +275,13 @@ export function Intro() {
       <div
         ref={desktopObjectsRef}
         className="absolute inset-0 z-20 pointer-events-none hidden md:block"
-        style={{ perspective: "1000px" }}
+        style={{ perspective: "1000px", pointerEvents: "none" }}
       >
-        {/* Browser — centre, zooms out on exit */}
+        {/* Browser — bottom right corner */}
         <div
           ref={browserWindowRef}
-          className="absolute top-1/2 left-1/2 w-52 h-36 glass border border-foreground/10 rounded-xl shadow-2xl flex flex-col overflow-hidden"
-          style={{ transform: "translate(-50%, -50%) translateZ(40px)" }}
+          className="absolute bottom-[12%] right-[8%] w-52 h-36 glass border border-foreground/10 rounded-xl shadow-2xl flex flex-col overflow-hidden"
+          style={{ transform: "translateZ(40px) rotate(-3deg)" }}
         >
           <div className="h-7 border-b border-foreground/5 flex items-center px-3 gap-1.5 bg-background/60">
             <div className="w-2 h-2 rounded-full bg-foreground/20" />
@@ -293,7 +295,7 @@ export function Intro() {
 
         {/* Database — top left */}
         <div
-          className="absolute top-[22%] left-[22%] w-24 h-24 glass border border-foreground/10 rounded-xl shadow-xl flex items-center justify-center"
+          className="absolute top-[10%] left-[8%] w-24 h-24 glass border border-foreground/10 rounded-xl shadow-xl flex items-center justify-center"
           style={{ transform: "translateZ(-20px) rotateY(12deg)" }}
         >
           <Database className="w-8 h-8 text-primary/80" />
@@ -301,7 +303,7 @@ export function Intro() {
 
         {/* Code — top right */}
         <div
-          className="absolute top-[22%] right-[22%] w-24 h-24 glass border border-foreground/10 rounded-xl shadow-xl flex items-center justify-center"
+          className="absolute top-[10%] right-[8%] w-24 h-24 glass border border-foreground/10 rounded-xl shadow-xl flex items-center justify-center"
           style={{ transform: "translateZ(-35px) rotateY(-12deg)" }}
         >
           <Code className="w-8 h-8 text-secondary/80" />
@@ -309,15 +311,15 @@ export function Intro() {
 
         {/* Phone — bottom left */}
         <div
-          className="absolute bottom-[22%] left-[28%] w-16 h-28 glass border border-foreground/10 rounded-xl shadow-xl flex items-center justify-center"
+          className="absolute bottom-[12%] left-[8%] w-16 h-28 glass border border-foreground/10 rounded-xl shadow-xl flex items-center justify-center"
           style={{ transform: "translateZ(15px) rotateX(8deg) rotateZ(-4deg)" }}
         >
           <Smartphone className="w-6 h-6 text-foreground/60" />
         </div>
 
-        {/* Cloud — bottom right */}
+        {/* Cloud — mid left */}
         <div
-          className="absolute bottom-[22%] right-[28%] w-28 h-20 glass border border-foreground/10 rounded-xl shadow-xl flex items-center justify-center"
+          className="absolute top-[40%] left-[5%] w-28 h-20 glass border border-foreground/10 rounded-xl shadow-xl flex items-center justify-center"
           style={{ transform: "translateZ(8px) rotateX(-4deg) rotateZ(4deg)" }}
         >
           <Cloud className="w-8 h-8 text-blue-500/80" />
