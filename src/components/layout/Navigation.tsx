@@ -5,20 +5,23 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Image from "next/image";
+import { useRouter, usePathname } from "next/navigation";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Journey", href: "#journey" },
-  { name: "What We Build", href: "#what-we-build" },
-  { name: "Why KiRa", href: "#why-kira" },
-  { name: "FAQ", href: "#faq" },
-  { name: "Build With KiRa", href: "#build-with-kira" },
+  { name: "Home", href: "/#home" },
+  { name: "Journey", href: "/#journey" },
+  { name: "What We Build", href: "/#what-we-build" },
+  { name: "Why KiRa", href: "/#why-kira" },
+  { name: "FAQ", href: "/#faq" },
+  { name: "Learn with KiRa", href: "/learn" },
 ];
 
 export function Navigation() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState("home");
   const [scrolled, setScrolled] = React.useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
 
   // Track scroll for glass background and active section
   React.useEffect(() => {
@@ -32,7 +35,11 @@ export function Navigation() {
 
   // IntersectionObserver to detect active section
   React.useEffect(() => {
-    const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
+    if (pathname !== "/") return;
+
+    const sectionIds = navLinks
+      .filter(l => l.href.startsWith("/#"))
+      .map((l) => l.href.replace("/#", ""));
     const observers: IntersectionObserver[] = [];
 
     sectionIds.forEach((id) => {
@@ -53,12 +60,22 @@ export function Navigation() {
     });
 
     return () => observers.forEach((o) => o.disconnect());
-  }, []);
+  }, [pathname]);
 
   const scrollTo = (href: string) => {
-    const id = href.replace("#", "");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setIsOpen(false);
+
+    if (href.startsWith("/#")) {
+      if (pathname !== "/") {
+        router.push(href);
+        return;
+      }
+      
+      const id = href.replace("/#", "");
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push(href);
+    }
   };
 
   return (
@@ -74,7 +91,7 @@ export function Navigation() {
           
           {/* Logo */}
           <button
-            onClick={() => scrollTo("#home")}
+            onClick={() => scrollTo("/#home")}
             className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md flex items-center justify-center transition-transform hover:scale-[1.02]"
             aria-label="KiRa home"
           >
@@ -91,7 +108,11 @@ export function Navigation() {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1" role="navigation" aria-label="Main navigation">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
+              const id = link.href.replace("/#", "").replace("/", "");
+              const isActive = 
+                (pathname === "/" && activeSection === id && link.href.startsWith("/#")) ||
+                (pathname === link.href);
+              
               return (
                 <button
                   key={link.name}
@@ -121,7 +142,7 @@ export function Navigation() {
             <Button
               variant="primary"
               className="text-sm rounded-full shadow-md shadow-primary/20"
-              onClick={() => scrollTo("#build-with-kira")}
+              onClick={() => scrollTo("/#build-with-kira")}
             >
               Get Started
             </Button>
@@ -151,7 +172,11 @@ export function Navigation() {
           >
             <div className="flex-1 flex flex-col items-center justify-center gap-2 pt-16">
               {navLinks.map((link, i) => {
-                const isActive = activeSection === link.href.replace("#", "");
+                const id = link.href.replace("/#", "").replace("/", "");
+                const isActive = 
+                  (pathname === "/" && activeSection === id && link.href.startsWith("/#")) ||
+                  (pathname === link.href);
+
                 return (
                   <motion.button
                     key={link.name}
@@ -176,7 +201,7 @@ export function Navigation() {
               <Button
                 variant="primary"
                 className="w-full rounded-2xl py-4 text-base"
-                onClick={() => scrollTo("#build-with-kira")}
+                onClick={() => scrollTo("/#build-with-kira")}
               >
                 Get Started
               </Button>

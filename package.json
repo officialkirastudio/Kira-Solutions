@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "node scripts/postinstall.js"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -21,11 +22,21 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/react": "^19",
+    "@types/react": "19.2.18",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.12",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.2.12",
+    "isexe": "^4.0.0",
+    "object-keys": "^1.1.1",
+    "react-is": "^19.2.8",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "5.9.3"
+  },
+  "optionalDependencies": {
+    "@next/swc-win32-x64-msvc": "^16.3.3",
+    "@tailwindcss/oxide-wasm32-wasi": "^4.3.3",
+    "@tailwindcss/oxide-win32-x64-msvc": "^4.3.3",
+    "lightningcss-win32-x64-msvc": "^1.29.2"
   }
 }

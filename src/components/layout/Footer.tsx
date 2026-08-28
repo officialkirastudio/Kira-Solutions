@@ -97,7 +97,7 @@ export function Footer() {
                 <div className="text-xs font-bold text-green-600 font-mono">Subscription Confirmed!</div>
                 <div className="p-3 bg-foreground/5 border border-foreground/10 rounded-lg">
                   <p className="text-sm text-foreground leading-relaxed mb-2">
-                    Greetings from KiRa Studio! We'd love for you to join our community.
+                    Greetings from KiRa Studio! We&apos;d love for you to join our community.
                   </p>
                   <a 
                     href="https://whatsapp.com/channel/0029VbD4CtFHgZWlhTk3Wi25" 

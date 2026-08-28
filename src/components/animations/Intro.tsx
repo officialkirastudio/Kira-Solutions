@@ -36,8 +36,8 @@ export function Intro() {
       // Set each path's dash so it starts invisible — letter draw-on effect
       // Also set the parent group visible (it starts opacity:0 to prevent flash)
       gsap.set(logoPathsRef.current, { opacity: 1 });
-      logoPaths.forEach((el: any) => {
-        const len = el.getTotalLength ? el.getTotalLength() : 200;
+      logoPaths.forEach((el: Element) => {
+        const len = (el as SVGGeometryElement).getTotalLength ? (el as SVGGeometryElement).getTotalLength() : 200;
         gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
       });
 
