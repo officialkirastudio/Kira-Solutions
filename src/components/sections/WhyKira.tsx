@@ -22,7 +22,7 @@ const blocks = [
   {
     num: "04",
     title: "Long-Term Partnership",
-    description: "We don&apos;t launch and leave. We continue monitoring, refining, scaling, and optimizing your digital product long after deployment, serving as your strategic technical partner.",
+    description: "We don't launch and leave. We continue monitoring, refining, scaling, and optimizing your digital product long after deployment, serving as your strategic technical partner.",
   },
 ];
 
